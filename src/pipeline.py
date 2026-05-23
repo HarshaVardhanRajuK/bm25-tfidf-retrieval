@@ -42,6 +42,30 @@ class RagPipeline:
         query_vector = self.vectorizer.transform([query])
         return self.store.search(query_vector[0], k=k)
 
+    def save_index(self, path: str) -> None:
+        """Save the fitted vectorizer and vector store to disk."""
+        self.vectorizer.save(f"{path}.vectorizer")
+        self.store.save(f"{path}.store")
+
+    @classmethod
+    def load_index(cls, path: str, data_dir: str = "",
+                   chunk_size: int = 200,
+                   overlap: int = 20) -> "RagPipeline":
+        """
+        Load a previously saved index and return a ready pipeline.
+
+        If the saved index does not exist, builds it from scratch.
+        """
+        import os
+        vec_path = f"{path}.vectorizer"
+        store_path = f"{path}.store"
+        if os.path.exists(vec_path) and os.path.exists(store_path):
+            pipeline = cls.__new__(cls)
+            pipeline.vectorizer = TfidfVectorizer.load(vec_path)
+            pipeline.store = VectorStore.load(store_path)
+            return pipeline
+        return cls(data_dir, chunk_size, overlap)
+
 
 if __name__ == "__main__":
     pipeline = RagPipeline("data")

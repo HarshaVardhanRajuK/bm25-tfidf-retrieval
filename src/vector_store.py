@@ -3,6 +3,8 @@
 Store vectors and find the closest ones to a query.
 """
 
+import pickle
+
 import numpy as np
 
 
@@ -55,6 +57,17 @@ class VectorStore:
         scores = np.dot(self.vectors, query_norm)
         top_indices = np.argsort(scores)[-k:][::-1]
         return [(float(scores[i]), self.metadata[i]) for i in top_indices]
+
+    def save(self, path: str) -> None:
+        """Persist the vector store to disk."""
+        with open(path, "wb") as f:
+            pickle.dump(self, f)
+
+    @classmethod
+    def load(cls, path: str) -> "VectorStore":
+        """Load a vector store from disk."""
+        with open(path, "rb") as f:
+            return pickle.load(f)
 
 
 if __name__ == "__main__":

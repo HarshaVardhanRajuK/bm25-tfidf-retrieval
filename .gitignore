@@ -8,3 +8,6 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Serialized index files
+.rag_index.*

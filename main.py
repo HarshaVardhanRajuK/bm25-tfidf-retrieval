@@ -5,7 +5,16 @@ from src.pipeline import RagPipeline
 
 
 def main():
-    pipeline = RagPipeline("data")
+    import os
+    index_path = ".rag_index"
+    if os.path.exists(f"{index_path}.vectorizer"):
+        print("Loading saved index...")
+        pipeline = RagPipeline.load_index(index_path)
+    else:
+        print("Building index from scratch...")
+        pipeline = RagPipeline("data")
+        pipeline.save_index(index_path)
+        print("Index saved.\n")
 
     print("RAG Pipeline — Enter a query to search your documents.")
     print("Type 'quit' to exit.\n")

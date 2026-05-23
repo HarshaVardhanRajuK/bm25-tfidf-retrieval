@@ -3,7 +3,7 @@
 Build a vocabulary from chunks, create TF-IDF vectors using only numpy.
 """
 
-import math
+import pickle
 
 import numpy as np
 
@@ -64,6 +64,17 @@ class TfidfVectorizer:
         """Fit then transform. Returns the TF-IDF matrix."""
         self.fit(chunks)
         return self.transform(chunks)
+
+    def save(self, path: str) -> None:
+        """Persist the fitted vectorizer to disk."""
+        with open(path, "wb") as f:
+            pickle.dump(self, f)
+
+    @classmethod
+    def load(cls, path: str) -> "TfidfVectorizer":
+        """Load a fitted vectorizer from disk."""
+        with open(path, "rb") as f:
+            return pickle.load(f)
 
 
 if __name__ == "__main__":
