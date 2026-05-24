@@ -8,6 +8,13 @@ import pickle
 import numpy as np
 
 
+def tokenize(text: str) -> list[str]:
+    """Lowercase, strip basic punctuation, split on whitespace."""
+    for ch in ".,!?;:\"'()[]{}":
+        text = text.replace(ch, " ")
+    return text.lower().split()
+
+
 class TfidfVectorizer:
     """
     Convert text chunks into TF-IDF vectors.
@@ -24,9 +31,7 @@ class TfidfVectorizer:
 
     def _tokenize(self, text: str) -> list[str]:
         """Lowercase, strip basic punctuation, split on whitespace."""
-        for ch in ".,!?;:\"'()[]{}":
-            text = text.replace(ch, " ")
-        return text.lower().split()
+        return tokenize(text)
 
     def fit(self, chunks: list[str]) -> None:
         """Build vocabulary and compute IDF weights from chunk texts."""
